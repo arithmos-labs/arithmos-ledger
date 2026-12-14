@@ -1,0 +1,9 @@
+Arithmos Ledger
+Copyright 2026 Arithmos Labs
+
+Third-party material included in this repository:
+
+- public/icons/wallets/*.svg: wallet icons from web3icons
+  (https://github.com/0xa3k5/web3icons), MIT License. See public/icons/wallets/NOTICE.txt.
+- Chain, token, and wallet names and logos are trademarks of their respective owners
+  and are used only to identify those networks, assets, and apps.

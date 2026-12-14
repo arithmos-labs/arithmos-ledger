@@ -1,0 +1,66 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:06.583
+Got tokens on Robinhood Chain, Ethereum, or any other EVM chain? Cool.
+
+2
+00:00:06.783 --> 00:00:15.118
+Now you can move supported assets from every active chain into one Arithmos Ledger, and add another layer of transaction protection.
+
+3
+00:00:15.868 --> 00:00:21.430
+First, connect your EVM wallet. On a phone, open Arithmos inside your wallet app.
+
+4
+00:00:21.630 --> 00:00:26.851
+Keep a little gas on the chain you're using, plus a Ledger password of at least eight characters.
+
+5
+00:00:27.051 --> 00:00:35.280
+Create your Ledger once in Portfolio. Set a password, create your key, and save the .arithm backup. Then confirm with your wallet.
+
+6
+00:00:36.230 --> 00:00:39.445
+Head to Factory and paste a token contract address.
+
+7
+00:00:39.645 --> 00:00:47.212
+Arithmos checks every supported chain and shows the label: official, Robinhood stock, PonsFamily, or Ondo.
+
+8
+00:00:47.412 --> 00:00:53.145
+No market yet? Register it on an active chain. Market creators can earn creator fees.
+
+9
+00:00:53.895 --> 00:00:58.198
+Open Markets, filter by chain or search by symbol, and hit Shield.
+
+10
+00:00:58.398 --> 00:01:04.323
+Your wallet switches chains for you. You pay gas, a small relay fee, and a one-percent bridge fee.
+
+11
+00:01:04.523 --> 00:01:09.104
+Once the source chain confirms, the net amount lands in your Arithmos Ledger.
+
+12
+00:01:12.254 --> 00:01:16.536
+Want to withdraw? Choose Unshield and authorize it with your Ledger password.
+
+13
+00:01:16.736 --> 00:01:22.063
+Then claim your tokens on the source chain. Portfolio shows them under Ready to claim.
+
+14
+00:01:23.013 --> 00:01:29.535
+Your chain isn't live yet? Anyone can activate it from the chains badge by creating its first market there.
+
+15
+00:01:29.735 --> 00:01:33.996
+Once the attestors verify the vault, the chain goes live for everyone.
+
+16
+00:01:34.196 --> 00:01:41.699
+New device? Restore your key from Settings. Then start at markets.arithmos.fun. The full guide is right there.
+

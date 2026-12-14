@@ -1,0 +1,3 @@
+Wallet icons (metamask.svg, okx.svg, trust.svg, coinbase.svg) are from web3icons
+(@web3icons/core 4.0.62, https://github.com/0xa3k5/web3icons) by 0xa3k5, MIT License.
+The wallet names and logos are trademarks of their respective owners.
