@@ -185,6 +185,19 @@ export async function waitForReceipt(provider: WalletRequester, hash: string, ti
   return null;
 }
 
+/**
+ * Tells the relayer about a transaction the user just sent on a source chain, so it is relayed
+ * right away rather than when the block scan reaches it. Best effort: the scan remains the backstop.
+ */
+export function reportTransaction(chainId: number, transactionHash: string) {
+  void fetch("/market-api/v2/relay/submit", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ chainId, transactionHash }),
+    keepalive: true,
+  }).catch(() => undefined);
+}
+
 // ---------------------------------------------------------------- chain activation
 
 export type ActivationQuote = { chainId: number; activator: string; amount: string; reserve?: string; expiresAt: number };
@@ -333,6 +346,7 @@ export async function registerSystemBMarket({
   });
   const hash = await send(provider, { from: account, to: candidate.vault, data });
   const receipt = await waitForReceipt(provider, hash);
+  reportTransaction(chain.chainId, hash);
   const event = receipt?.logs?.find((log) => log.address?.toLowerCase() === candidate.vault!.toLowerCase() && log.topics?.[0]?.toLowerCase() === MARKET_REGISTERED.toLowerCase());
   return { status: receipt ? "confirmed" as const : "pending" as const, transactionHash: hash, marketId: event?.topics?.[1] };
 }
@@ -386,6 +400,7 @@ export async function submitSystemBDeposit({
   const hash = await send(provider, { from: account, to: sourceVault, data, value: native ? amount + fee : fee });
   onUpdate({ step: "deposit", hash, status: "submitted" });
   const receipt = await waitForReceipt(provider, hash);
+  reportTransaction(chain.chainId, hash);
   onUpdate({ step: "deposit", hash, status: receipt ? "confirmed" : "pending" });
   const event = receipt?.logs?.find((log) => log.address?.toLowerCase() === sourceVault.toLowerCase() && log.topics?.[0]?.toLowerCase() === MARKET_DEPOSIT.toLowerCase());
   return { transactionHash: hash, depositId: event?.topics?.[1] ?? null, relayFee: fee, confirmed: Boolean(receipt) };
@@ -442,6 +457,7 @@ export async function claimSourceRelease({
   });
   const hash = await send(provider, { from: account, to: proof.vault, data });
   const receipt = await waitForReceipt(provider, hash);
+  reportTransaction(chain.chainId, hash);
   return { transactionHash: hash, confirmed: Boolean(receipt) };
 }
 
@@ -467,6 +483,7 @@ export async function claimSystemBFees({
   });
   const hash = await send(provider, { from: account, to: sourceVault, data });
   const receipt = await waitForReceipt(provider, hash);
+  reportTransaction(chain.chainId, hash);
   return { transactionHash: hash, confirmed: Boolean(receipt) };
 }
 

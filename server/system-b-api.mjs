@@ -369,6 +369,17 @@ export function getReturnReleaseProof(body, { env = process.env, fetchImpl = fet
   return forward(relayer(env), "POST", "/proofs/return-release", body, fetchImpl);
 }
 
+// The app reports each source-chain transaction it sends so the relayer handles it at once
+// instead of waiting for its block scan. The relayer reads the receipt from the chain itself.
+export function submitRelayTransaction(body, { env = process.env, fetchImpl = fetch } = {}) {
+  const chainId = Number(body?.chainId);
+  const transactionHash = String(body?.transactionHash || "");
+  if (!Number.isSafeInteger(chainId) || chainId <= 0 || !/^0x[0-9a-fA-F]{64}$/.test(transactionHash)) {
+    return { statusCode: 400, payload: { status: "invalid", error: "Provide chainId and transactionHash." } };
+  }
+  return forward(relayer(env), "POST", "/relay/submit", { chainId, transactionHash }, fetchImpl);
+}
+
 export function getActivationQuote(chainId, { env = process.env, fetchImpl = fetch } = {}) {
   if (!Number.isSafeInteger(Number(chainId))) return { statusCode: 400, payload: { error: "Provide chainId." } };
   return forward(activator(env), "GET", `/activation/quote?chainId=${Number(chainId)}`, null, fetchImpl);

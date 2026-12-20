@@ -58,7 +58,7 @@ test("chains overview reads active chains from the hub and lists the rest as ava
     return { ok: true, status: 200, json: async () => ({ jsonrpc: "2.0", id: rpcId, result }) };
   } });
   assert.deepEqual(payload.active.map((chain) => chain.key), ["robinhood", "ethereum"]);
-  assert.equal(payload.available.length, 16);
+  assert.equal(payload.available.length, 17);
   assert.equal(payload.moreComingSoon, true);
   assert.ok(!JSON.stringify(payload).includes("zkSync"));
 });

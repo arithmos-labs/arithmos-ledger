@@ -12,6 +12,7 @@ import {
   getMarketCandidate,
   getRelayFeeQuote,
   getReturnReleaseProof,
+  submitRelayTransaction,
   lookupTokenAcrossChains,
   requestChainActivation,
 } from "./server/system-b-api.mjs";
@@ -126,6 +127,22 @@ async function readJson(req, res, limit) {
   }
 }
 
+// Transaction reports: at most 30 per minute per client, so the endpoint cannot be used to flood
+// the relayer with receipt lookups.
+const relaySubmitWindows = new Map();
+function relaySubmitAllowed(req) {
+  const ip = String(req.headers["x-forwarded-for"] || req.socket.remoteAddress || "").split(",")[0].trim();
+  const now = Date.now();
+  const entry = relaySubmitWindows.get(ip);
+  if (!entry || now - entry.start > 60_000) {
+    if (relaySubmitWindows.size > 10_000) relaySubmitWindows.clear();
+    relaySubmitWindows.set(ip, { start: now, count: 1 });
+    return true;
+  }
+  entry.count += 1;
+  return entry.count <= 30;
+}
+
 // System B (multi-chain) endpoints.
 async function handleSystemB(req, res, pathname) {
   const url = new URL(req.url ?? "/", "http://localhost");
@@ -161,6 +178,11 @@ async function handleSystemB(req, res, pathname) {
       else if (pathname === "/market-api/v2/market-registration-attestations") result = await getMarketRegistrationAttestations({ body });
       else if (pathname === "/market-api/v2/user-ledger") result = await relayUserLedgerSetup({ body });
       else if (pathname === "/market-api/v2/user-action") result = await relayUserAction({ body });
+      else if (pathname === "/market-api/v2/relay/submit") {
+        result = relaySubmitAllowed(req)
+          ? await submitRelayTransaction(body)
+          : { statusCode: 429, payload: { status: "rate-limited", error: "Too many reports. Try again in a minute." } };
+      }
       if (result) return sendJson(res, result.statusCode, result.payload);
     }
     sendJson(res, 404, { status: "not-found", error: "Unknown endpoint." });
