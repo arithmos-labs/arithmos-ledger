@@ -2942,7 +2942,7 @@ export default function BridgeReadOnly({ walletAddress, walletProvider, connectW
           </button>
           {walletAddress
             ? <button type="button" className="bridge-header-wallet" title={walletAddress} onClick={manageWallet} aria-label="Open wallet options">{shortAddress(walletAddress)}</button>
-            : <button type="button" className="bridge-header-connect" onClick={connectWallet}><Wallet size={14} />Connect wallet</button>}
+            : <button type="button" className="bridge-header-connect" onClick={connectWallet} aria-label="Connect wallet" title="Connect wallet"><Wallet size={14} aria-hidden="true" /><span className="bridge-header-connect-label">Connect wallet</span></button>}
           <StatusLink />
         </div>
       </header>
@@ -2964,16 +2964,20 @@ export default function BridgeReadOnly({ walletAddress, walletProvider, connectW
           </nav>
         </aside>
         <main className="bridge-content" tabIndex={-1}>
-          <div className={`bridge-section-top${systemB && section === "market" ? " bridge-section-top-sticky" : ""}`}>
+          <div className="bridge-section-top">
             <div className="bridge-section-title">
               <div>
                 <h2>{selected.label}</h2>
                 <p className="bridge-section-description">{selected.description}</p>
               </div>
             </div>
-            {/* Markets filters sit under the page title and stay put while the list scrolls. */}
-            {systemB && section === "market" && <ListFilterBar chains={sourceChains} value={marketsFilter} onChange={setMarketsFilter} />}
           </div>
+          {/* The title scrolls away; only the Bridge filters stay pinned at the top while the list scrolls. */}
+          {systemB && section === "market" && (
+            <div className="bridge-section-top-sticky">
+              <ListFilterBar chains={sourceChains} value={marketsFilter} onChange={setMarketsFilter} />
+            </div>
+          )}
 
           {section === "portfolio" && (
             <>

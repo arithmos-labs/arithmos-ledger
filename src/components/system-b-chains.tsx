@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState, type CSSProperties } from "react";
-import { Check, ExternalLink, LoaderCircle, Search, X } from "lucide-react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { Check, ChevronDown, ExternalLink, LoaderCircle, Search, X } from "lucide-react";
 import {
   NATIVE_TOKEN,
   activateChain,
@@ -357,7 +357,7 @@ export function ChainsModal({
   );
 }
 
-/** Chain filter chips (All + each active chain, Robinhood first) and a symbol / name / CA search box. */
+/** Chain filter dropdown (All chains + each active chain, Robinhood first) and a symbol / name / CA search box. */
 export function ListFilterBar({
   chains, value, onChange, placeholder = "Search symbol, name or contract address",
 }: {
@@ -366,19 +366,50 @@ export function ListFilterBar({
   onChange: (next: { chainId: number | null; q: string }) => void;
   placeholder?: string;
 }) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const close = (event: MouseEvent) => { if (!rootRef.current?.contains(event.target as Node)) setOpen(false); };
+    const escape = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
+    document.addEventListener("mousedown", close);
+    document.addEventListener("keydown", escape);
+    return () => { document.removeEventListener("mousedown", close); document.removeEventListener("keydown", escape); };
+  }, [open]);
+  const selected = chains.find((chain) => chain.chainId === value.chainId) ?? null;
+  const pick = (chainId: number | null) => { onChange({ ...value, chainId }); setOpen(false); };
+  const iconOf = (chain: SystemBChain) => {
+    const icon = chainIconFor(chain.chainId, chain.name);
+    return icon ? <img src={icon} alt="" aria-hidden="true" onError={(event) => { event.currentTarget.style.display = "none"; }} /> : null;
+  };
   return (
     <div className="list-filter-bar" role="search">
-      <div className="list-filter-chips" role="group" aria-label="Filter by chain">
-        <button type="button" className={value.chainId === null ? "active" : ""} aria-pressed={value.chainId === null} onClick={() => onChange({ ...value, chainId: null })}>All chains</button>
-        {chains.map((chain) => {
-          const icon = chainIconFor(chain.chainId, chain.name);
-          return (
-            <button key={chain.chainId} type="button" className={value.chainId === chain.chainId ? "active" : ""} aria-pressed={value.chainId === chain.chainId} onClick={() => onChange({ ...value, chainId: chain.chainId })}>
-              {icon && <img src={icon} alt="" aria-hidden="true" onError={(event) => { event.currentTarget.style.display = "none"; }} />}
-              {shortChainName(chain.name)}
-            </button>
-          );
-        })}
+      <div className={`list-filter-chain${open ? " open" : ""}`} ref={rootRef}>
+        <button type="button" className="list-filter-chain-button" aria-haspopup="listbox" aria-expanded={open} aria-label="Filter by chain" onClick={() => setOpen((current) => !current)}>
+          {selected && iconOf(selected)}
+          <span>{selected ? shortChainName(selected.name) : "All chains"}</span>
+          <ChevronDown size={15} aria-hidden="true" />
+        </button>
+        {open && (
+          <ul className="list-filter-chain-menu" role="listbox" aria-label="Chains">
+            <li role="option" aria-selected={value.chainId === null}>
+              <button type="button" onClick={() => pick(null)}>
+                <span className="list-filter-chain-all" aria-hidden="true" />
+                <span>All chains</span>
+                {value.chainId === null && <Check size={14} aria-hidden="true" />}
+              </button>
+            </li>
+            {chains.map((chain) => (
+              <li key={chain.chainId} role="option" aria-selected={value.chainId === chain.chainId}>
+                <button type="button" onClick={() => pick(chain.chainId)}>
+                  {iconOf(chain)}
+                  <span>{shortChainName(chain.name)}</span>
+                  {value.chainId === chain.chainId && <Check size={14} aria-hidden="true" />}
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
       <label className="list-filter-search">
         <Search size={13} />
