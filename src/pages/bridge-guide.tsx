@@ -103,7 +103,7 @@ export function BridgeGuide({ onNavigate }: { onNavigate: (target: GuideTarget) 
       body: (
         <>
           <p>
-            Every token needs an Arithmos market before it can be shielded. Open <strong>Markets</strong> and use the chain
+            Every token needs an Arithmos market before it can be shielded. Open <strong>Bridge</strong> and use the chain
             buttons or the search box (symbol, name, or contract address) to look for it. If it is listed, skip to Step 3.
             Otherwise:
           </p>
@@ -126,7 +126,7 @@ export function BridgeGuide({ onNavigate }: { onNavigate: (target: GuideTarget) 
             <ul className="guide-list">
               <li><strong>Robinhood Chain:</strong> tokenized stocks and assets on the reviewed Robinhood allowlist, and PonsFamily launches.</li>
               <li><strong>Every other chain:</strong> any standard ERC-20 token. Rebasing tokens (whose balances change on their own) are not supported.</li>
-              <li><strong>Native coins</strong> (ETH, BNB, and so on) have no contract. Their markets are created when a chain goes live; they appear in Markets as <em>Native ETH</em>.</li>
+              <li><strong>Native coins</strong> (ETH, BNB, and so on) have no contract. Their markets are created when a chain goes live; they appear in Bridge as <em>Native ETH</em>.</li>
             </ul>
           </div>
           <div className="guide-callout">
@@ -170,13 +170,13 @@ export function BridgeGuide({ onNavigate }: { onNavigate: (target: GuideTarget) 
       body: (
         <>
           <ol className="guide-steps">
-            <li>Open <strong>Markets</strong> (or the wallet view in <strong>Portfolio</strong>) and click <strong>Shield</strong> on the market you want. The chain badge on each card shows where the token lives.</li>
+            <li>Open <strong>Bridge</strong> (or the wallet view in <strong>Portfolio</strong>) and click <strong>Shield</strong> on the market you want. The chain badge on each card shows where the token lives.</li>
             <li>Enter an amount or use a quick pick. Your balance on that chain is shown above the field.</li>
             <li>Check the <strong>relay fee</strong>. It is a small amount of the chain's native coin, paid with the deposit, that covers the relayer's gas for crediting Arithmos (live gas plus 20%).</li>
             <li>Click <strong>Approve and Shield</strong> (or <strong>Shield</strong> for a native coin, which needs no approval). Your wallet switches to the right chain automatically; confirm each prompt.</li>
             <li>After the source chain confirms the deposit (12 blocks), the relayer credits it on Arithmos and the tokens appear under <strong>Portfolio → Arithmos Ledger</strong>. You can close the window while it settles.</li>
           </ol>
-          <GoTo target="market" label="Open Markets" onNavigate={onNavigate} />
+          <GoTo target="market" label="Open Bridge" onNavigate={onNavigate} />
         </>
       ),
     },
@@ -240,7 +240,7 @@ export function BridgeGuide({ onNavigate }: { onNavigate: (target: GuideTarget) 
       body: (
         <>
           <ol className="guide-steps">
-            <li>Click <strong>Add backing</strong> on a market in <strong>Markets</strong> or <strong>Portfolio</strong>.</li>
+            <li>Click <strong>Add backing</strong> on a market in <strong>Bridge</strong> or <strong>Portfolio</strong>.</li>
             <li>Enter an amount and confirm. The flow matches Shield, including the relay fee and the automatic chain switch.</li>
             <li>Your position appears under <strong>Add backing</strong> once the deposit is verified on-chain, with its unlock time.</li>
             <li>

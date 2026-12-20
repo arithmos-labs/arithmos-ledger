@@ -19,7 +19,7 @@ The code that touches the key lives in `src/lib/ml-dsa-credential.mjs` and `src/
 src/            React app (Vite, TypeScript, Tailwind)
   lib/          Key handling, wallet connection, chain and market clients
   components/   Ledger key flows, settings, wallet modals
-  pages/        Portfolio, Factory, Markets, Add backing, Ledger transfer, Guide, public Status page
+  pages/        Portfolio, Factory, Bridge, Add backing, Ledger transfer, Guide, public Status page
 server/         API used by the app: market directory, portfolio, prices, readiness, relay proxies
 server.mjs      Production server: static files plus /market-api routes
 public/         Static assets, the guide video, and icons

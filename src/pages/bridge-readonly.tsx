@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ImgHTMLAttributes, type ReactNode } from "react";
-import { Activity, ArrowLeftRight, LoaderCircle, BookOpen, CandlestickChart, Check, Copy, Download, ExternalLink, Factory, KeyRound, LockKeyhole, Moon, MoreHorizontal, RefreshCw, Search, Send, Settings, Shield, ShieldPlus, Sun, Wallet, X, type LucideIcon } from "lucide-react";
+import { Activity, ArrowLeftRight, LoaderCircle, BookOpen, Check, Copy, Download, ExternalLink, Factory, KeyRound, LockKeyhole, Moon, MoreHorizontal, RefreshCw, Search, Send, Settings, Shield, ShieldPlus, Sun, Wallet, X, type LucideIcon } from "lucide-react";
 import type { FactoryCandidate, FactoryLookupResult, MarketWrapper } from "./bridge-factory-data";
 import { BridgeGuide } from "./bridge-guide";
 import {
@@ -265,7 +265,7 @@ type WalletProvider = {
 const sections: { id: Section; label: string; description: string }[] = [
   { id: "portfolio", label: "Portfolio", description: "See your wallet and Arithmos Ledger addresses." },
   { id: "factory", label: "Factory", description: "Check an exact Robinhood token address against PonsFamily launches or the Robinhood tokenized-stock allowlist." },
-  { id: "market", label: "Markets", description: "Browse verified markets and shield your assets on Arithmos Network for maximum post-quantum ML-DSA protection." },
+  { id: "market", label: "Bridge", description: "Bridge verified tokens from every active chain to Arithmos Network and keep them under post-quantum ML-DSA protection." },
   { id: "backing", label: "Add backing", description: "Back a market from any active chain and track your backing positions." },
   { id: "ledger", label: "Ledger transfer", description: "Transfers stay disabled until the password and ML-DSA authorization is deployed." },
   { id: "pools", label: "Pools", description: "Post-quantum liquidity pools and Ledger-native token swaps on Arithmos Network." },
@@ -276,7 +276,7 @@ const sections: { id: Section; label: string; description: string }[] = [
 const MOBILE_PRIMARY: { id: Section; label: string; icon: LucideIcon }[] = [
   { id: "portfolio", label: "Portfolio", icon: Wallet },
   { id: "factory", label: "Factory", icon: Factory },
-  { id: "market", label: "Markets", icon: CandlestickChart },
+  { id: "market", label: "Bridge", icon: Shield },
 ];
 const MOBILE_MORE: { id: Section; label: string; icon: LucideIcon }[] = [
   { id: "backing", label: "Add backing", icon: ShieldPlus },
@@ -1257,7 +1257,7 @@ export default function BridgeReadOnly({ walletAddress, walletProvider, connectW
   const SYSTEM_B_DESCRIPTIONS: Partial<Record<Section, string>> = {
     portfolio: "See your wallet balances on every active chain and your Arithmos Ledger.",
     factory: "Paste a token address to list it on any active EVM chain, or activate a new chain.",
-    market: "Browse verified markets from every active chain and shield your assets on Arithmos Network for post-quantum ML-DSA protection.",
+    market: "Bridge verified tokens from every active chain to Arithmos Network and keep them under post-quantum ML-DSA protection.",
   };
   const selected = systemB && SYSTEM_B_DESCRIPTIONS[section]
     ? { ...baseSelected, description: SYSTEM_B_DESCRIPTIONS[section]! }
