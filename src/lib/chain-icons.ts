@@ -22,13 +22,14 @@ export const CHAIN_ICONS: Record<number, string> = {
   25: LLAMA("cronos"),
   98866: LLAMA("plume"),
   34443: LLAMA("mode"),
+  57073: "/icons/chains/57073.png",
   99901: "/icons/chains/99901.png",
 };
 
 const BY_NAME: Record<string, number> = {
   ethereum: 1, "robinhood chain": 4663, robinhood: 4663, "bnb smart chain": 56, base: 8453, "arbitrum one": 42161,
   polygon: 137, "avalanche c-chain": 43114, "op mainnet": 10, hyperevm: 999, monad: 143, mantle: 5000,
-  linea: 59144, scroll: 534352, gnosis: 100, cronos: 25, plume: 98866, mode: 34443, elysium: 99901,
+  linea: 59144, scroll: 534352, gnosis: 100, cronos: 25, plume: 98866, mode: 34443, ink: 57073, elysium: 99901,
 };
 
 export function chainIconFor(chainId?: number | null, name?: string | null) {
@@ -65,6 +66,7 @@ const TOKEN_ICONS: Record<string, string> = {
   AVAX: "/icons/tokens/AVAX.svg",
   POL: "/icons/tokens/POL.svg",
   MATIC: "/icons/tokens/POL.svg",
+  KBTC: "/icons/tokens/kBTC.svg",
   USDG: "https://424565.fs1.hubspotusercontent-na1.net/hubfs/424565/GDN_USDG_Token_32x32.png",
 };
 
@@ -72,7 +74,7 @@ const TOKEN_ICONS: Record<string, string> = {
 const DEXSCREENER_SLUG: Record<number, string> = {
   1: "ethereum", 4663: "robinhood", 56: "bsc", 8453: "base", 42161: "arbitrum", 137: "polygon", 43114: "avalanche",
   10: "optimism", 999: "hyperevm", 143: "monad", 5000: "mantle", 59144: "linea", 534352: "scroll", 100: "gnosischain",
-  25: "cronos", 98866: "plume", 34443: "mode",
+  25: "cronos", 98866: "plume", 34443: "mode", 57073: "ink",
 };
 const TRUSTWALLET_SLUG: Record<number, string> = {
   1: "ethereum", 56: "smartchain", 8453: "base", 42161: "arbitrum", 137: "polygon", 43114: "avalanchec",
@@ -104,7 +106,7 @@ export function tokenLogoFallbacks(chainId?: number | null, address?: string | n
 const CHAIN_COLORS: Record<number, string> = {
   1: "#627EEA", 4663: "#2E9D3A", 56: "#D9A400", 8453: "#0052FF", 42161: "#2D74DA", 137: "#8247E5",
   43114: "#E84142", 10: "#FF0420", 999: "#3BA58B", 143: "#836EF9", 5000: "#1E1E1E", 59144: "#121212",
-  534352: "#C78C3F", 100: "#3E6957", 25: "#0D2A63", 98866: "#E04F2B", 34443: "#B8A100", 99901: "#2A8FA8",
+  534352: "#C78C3F", 100: "#3E6957", 25: "#0D2A63", 98866: "#E04F2B", 34443: "#B8A100", 57073: "#7132F5", 99901: "#2A8FA8",
 };
 export function chainColorFor(chainId?: number | null, name?: string | null) {
   const id = chainId ?? (name ? BY_NAME[name.toLowerCase()] : undefined);

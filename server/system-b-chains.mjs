@@ -61,7 +61,7 @@ export const SYSTEM_B_CHAINS = [
     name: "BNB Smart Chain",
     status: "activatable",
     native: { name: "BNB", symbol: "BNB" },
-    rpcUrls: ["https://bsc-rpc.publicnode.com", "https://bsc-dataseed.bnbchain.org"],
+    rpcUrls: ["https://bsc-rpc.publicnode.com", "https://bsc.drpc.org", "https://1rpc.io/bnb", "https://bsc-dataseed.bnbchain.org"],
     explorer: "https://bscscan.com",
     listing: "open",
     officialTokens: [usdt("0x55d398326f99059fF775485246999027B3197955")].map((token) => ({ ...token, decimals: 18 })),
@@ -278,6 +278,23 @@ export const SYSTEM_B_CHAINS = [
     explorer: "https://modescan.io",
     listing: "open",
     officialTokens: [],
+    launchpads: [],
+  },
+  {
+    chainId: 57073,
+    key: "ink",
+    name: "Ink",
+    status: "activatable",
+    native: { name: "Ether", symbol: "ETH" },
+    rpcUrls: ["https://rpc-gel.inkonchain.com"],
+    explorer: "https://explorer.inkonchain.com",
+    listing: "open",
+    officialTokens: [
+      usdc("0x2D270e6886d130D724215A266106e6832161EAEd"),
+      usdt("0x0200C29006150606B650577BBE7B6248F58470c1", "USDT0"),
+      // kBTC: wrapped BTC issued by Kraken, backed 1:1 by BTC in Kraken custody.
+      { address: "0x73E0C0d45E048D25Fc26Fa3159b0aA04BfA4Db98", symbol: "kBTC", decimals: 8, label: "official" },
+    ],
     launchpads: [],
   },
   // Coming soon, with the reason they are not live yet.

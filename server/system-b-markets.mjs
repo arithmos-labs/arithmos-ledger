@@ -49,6 +49,7 @@ const GECKO = {
   25: { network: "cro", platform: "cronos" },
   98866: { network: "plume", platform: "plume-network" },
   34443: { network: "mode", platform: "mode" },
+  57073: { network: "ink", platform: "ink" },
 };
 // CoinGecko coin ids for native coins, by symbol. ETH is the same asset on every chain.
 const NATIVE_COINGECKO_IDS = {
@@ -83,6 +84,7 @@ const DEX = {
   25: { slug: "cronos", wrappedNative: "0x5C7F8A570d578ED84E63fdFA7b1eE72dEae1AE23" },
   98866: { slug: "plume" },
   34443: { slug: "mode", wrappedNative: "0x4200000000000000000000000000000000000006" },
+  57073: { slug: "ink", wrappedNative: "0x4200000000000000000000000000000000000006" },
 };
 // Logos for native coins and official stablecoins, by symbol. The same asset shows the same
 // logo on every chain (USDG on Ethereum uses the USDG logo, ETH on Robinhood the ETH logo).
@@ -92,6 +94,7 @@ const OFFICIAL_LOGOS = {
   USDC: "/icons/tokens/USDC.svg",
   USDT: "/icons/tokens/USDT.svg",
   USDT0: "/icons/tokens/USDT.svg",
+  KBTC: "/icons/tokens/kBTC.svg",
   USDG: "https://424565.fs1.hubspotusercontent-na1.net/hubfs/424565/GDN_USDG_Token_32x32.png",
   BNB: "/icons/tokens/BNB.svg",
   AVAX: "/icons/tokens/AVAX.svg",
