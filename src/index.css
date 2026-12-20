@@ -3492,3 +3492,26 @@ span.chains-activate-busy { cursor:default; opacity:.85; }
   .bridge-header-connect { width:38px; min-width:38px; padding:0; gap:0; }
   .bridge-header-connect-label { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 }
+
+/* wrong Ledger password: a card right above the Authorize button, closed with Try again or the X */
+.password-error-card { position: relative; display: flex; gap: 14px; align-items: flex-start; margin: 4px 0 12px; padding: 18px 44px 18px 18px; border: 1px solid #f1cfc8; border-radius: 18px; background: #fbece9; color: #0a0a0a; animation: onboardFade .18s ease-out both; }
+.password-error-icon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; background: #ffffff; color: #b4483a; }
+.password-error-body strong { display: block; margin: 2px 0 4px; font: 600 17px/1.2 'Inter Tight', 'Inter', sans-serif; letter-spacing: -.01em; }
+.password-error-body p { margin: 0 0 14px; color: #5b616b; font-size: 14px; line-height: 1.5; }
+.password-error-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.password-error-retry { min-height: 40px; padding: 0 20px; border: 0; border-radius: 999px; background: #334155; color: #ffffff; font: 600 14px 'Inter', sans-serif; cursor: pointer; }
+.password-error-retry:hover { background: #1e293b; }
+.password-error-restore { min-height: 40px; padding: 0 16px; border: 1px solid #e7cfc9; border-radius: 999px; background: transparent; color: #23272f; font: 500 14px 'Inter', sans-serif; cursor: pointer; }
+.password-error-restore:hover { background: rgba(255, 255, 255, .6); }
+.password-error-close { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 999px; background: transparent; color: #5b616b; cursor: pointer; }
+.password-error-close:hover { background: rgba(0, 0, 0, .06); color: #0a0a0a; }
+.password-error-retry:focus-visible, .password-error-restore:focus-visible, .password-error-close:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+.bridge-theme-dark .password-error-card { border-color: rgba(241, 154, 139, .3); background: rgba(241, 154, 139, .1); color: #f2f4f7; }
+.bridge-theme-dark .password-error-icon { background: rgba(241, 154, 139, .16); color: #f19a8b; }
+.bridge-theme-dark .password-error-body p { color: #a1a9b5; }
+.bridge-theme-dark .password-error-retry { background: #f2f4f7; color: #0a0a0a; }
+.bridge-theme-dark .password-error-retry:hover { background: #ffffff; }
+.bridge-theme-dark .password-error-restore { border-color: rgba(241, 154, 139, .3); color: #d9dde4; }
+.bridge-theme-dark .password-error-restore:hover { background: rgba(255, 255, 255, .05); }
+.bridge-theme-dark .password-error-close { color: #a1a9b5; }
+.bridge-theme-dark .password-error-close:hover { background: rgba(255, 255, 255, .08); color: #f2f4f7; }

@@ -1039,6 +1039,8 @@ export default function BridgeReadOnly({ walletAddress, walletProvider, connectW
   const [ledgerBackupConfirmed, setLedgerBackupConfirmed] = useState(false);
   const [actionSubmitting, setActionSubmitting] = useState(false);
   const [actionMessage, setActionMessage] = useState("");
+  // A wrong Ledger password opens a dialog instead of a line of text under the form.
+  const [actionPasswordRejected, setActionPasswordRejected] = useState(false);
   const [actionNetworkLoading, setActionNetworkLoading] = useState(false);
   const [actionNetworkMessage, setActionNetworkMessage] = useState("");
   const [actionSubmissionUncertain, setActionSubmissionUncertain] = useState(false);
@@ -1277,6 +1279,7 @@ export default function BridgeReadOnly({ walletAddress, walletProvider, connectW
       && !(actionStatus && ACTION_FINAL_WITHOUT_RELEASE.has(actionStatus.status))) return;
     actionSubmitLock.current = false;
     setUserAction(null);
+    setActionPasswordRejected(false);
     setActionPassword("");
     setActionKind(null);
     setActionStatus(null);
@@ -1390,6 +1393,7 @@ export default function BridgeReadOnly({ walletAddress, walletProvider, connectW
     setDepositTxHash("");
     setDepositMessage("");
     setUserAction(null);
+    setActionPasswordRejected(false);
     setActionPassword("");
     setFeeClaimResult(null);
     setFeeClaimStatus(null);
@@ -2342,6 +2346,9 @@ export default function BridgeReadOnly({ walletAddress, walletProvider, connectW
         setActionUncertainKey(key);
         setActionSubmissionUncertain(true);
         setActionMessage(error.message);
+      } else if (error instanceof Error && /incorrect password|damaged credential/i.test(error.message)) {
+        setActionMessage("");
+        setActionPasswordRejected(true);
       } else {
         setActionMessage(error instanceof Error ? error.message : "The authorized market action failed.");
       }
@@ -4291,7 +4298,7 @@ export default function BridgeReadOnly({ walletAddress, walletProvider, connectW
                   data-form-type="other"
                   minLength={8}
                   value={actionPassword}
-                  onChange={event => setActionPassword(event.target.value)}
+                  onChange={event => { setActionPassword(event.target.value); setActionPasswordRejected(false); }}
                   required
                   disabled={actionSubmitting || actionNetworkLoading || actionSubmissionUncertain}
                 />
@@ -4300,34 +4307,60 @@ export default function BridgeReadOnly({ walletAddress, walletProvider, connectW
                 )}
                 {!readiness?.userActionsEnabled && <small className="setup-feedback">The action verifier or relayer is not enabled. No transaction will be sent.</small>}
                 {actionMessage && !actionSubmissionUncertain && <p className="ledger-transaction-message" role="status">{actionMessage}</p>}
-                <button
-                  type="submit"
-                  className="onboarding-create"
-                  disabled={
-                    !readiness?.userActionsEnabled
-                    || !ledgerReady
-                    || !actionAmount
-                    || actionPassword.length < 8
-                    || !ledgerCredentialStored
-                    || !actionOnArithmos
-                    || actionBalance === null
-                    || actionBalanceLoading
-                    || actionNetworkLoading
-                    || actionSubmissionUncertain
-                    || actionSubmitting
-                    || actionExceedsBalance
-                    || actionInvalidAmount
-                    || (userAction.action === "transfer" && (!recipientLookup?.result
-                      || recipientLookup.input !== actionRecipient.trim()
-                      || recipientLookup.result.ledger.toLowerCase() === readiness?.vault.address?.toLowerCase()))
-                  }
-                >
-                  {actionSubmitting ? "One request in progress…" : userAction.action === "unshield"
-                    ? "Authorize Unshield"
-                    : userAction.action === "backing-exit"
-                      ? "Authorize backing exit"
-                      : "Authorize transfer"}
-                </button>
+                {actionPasswordRejected ? (
+                  <div className="password-error-card" role="alert" aria-labelledby="password-error-title">
+                    <button type="button" className="password-error-close" aria-label="Close" onClick={() => setActionPasswordRejected(false)}><X size={16} /></button>
+                    <span className="password-error-icon" aria-hidden="true"><LockKeyhole size={20} /></span>
+                    <div className="password-error-body">
+                      <strong id="password-error-title">Wrong password</strong>
+                      <p>That password didn’t unlock your Ledger key in this browser, so nothing was sent.</p>
+                      <div className="password-error-actions">
+                        <button
+                          type="button"
+                          className="password-error-retry"
+                          onClick={() => {
+                            setActionPasswordRejected(false);
+                            window.setTimeout(() => document.getElementById("user-action-passphrase")?.focus(), 0);
+                          }}
+                        >
+                          Try again
+                        </button>
+                        <button type="button" className="password-error-restore" onClick={() => { setActionPasswordRejected(false); setKeyModal("restore"); }}>
+                          Restore key from backup
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <button
+                    type="submit"
+                    className="onboarding-create"
+                    disabled={
+                      !readiness?.userActionsEnabled
+                      || !ledgerReady
+                      || !actionAmount
+                      || actionPassword.length < 8
+                      || !ledgerCredentialStored
+                      || !actionOnArithmos
+                      || actionBalance === null
+                      || actionBalanceLoading
+                      || actionNetworkLoading
+                      || actionSubmissionUncertain
+                      || actionSubmitting
+                      || actionExceedsBalance
+                      || actionInvalidAmount
+                      || (userAction.action === "transfer" && (!recipientLookup?.result
+                        || recipientLookup.input !== actionRecipient.trim()
+                        || recipientLookup.result.ledger.toLowerCase() === readiness?.vault.address?.toLowerCase()))
+                    }
+                  >
+                    {actionSubmitting ? "One request in progress…" : userAction.action === "unshield"
+                      ? "Authorize Unshield"
+                      : userAction.action === "backing-exit"
+                        ? "Authorize backing exit"
+                        : "Authorize transfer"}
+                  </button>
+                )}
               </form>
             )}
           </section>
