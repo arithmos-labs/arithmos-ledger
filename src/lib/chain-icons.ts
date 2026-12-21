@@ -67,6 +67,7 @@ const TOKEN_ICONS: Record<string, string> = {
   POL: "/icons/tokens/POL.svg",
   MATIC: "/icons/tokens/POL.svg",
   KBTC: "/icons/tokens/kBTC.svg",
+  WSPCXX: "https://storage.googleapis.com/files.stockscan.io/icons-stock/SPCX.webp",
   USDG: "https://424565.fs1.hubspotusercontent-na1.net/hubfs/424565/GDN_USDG_Token_32x32.png",
 };
 

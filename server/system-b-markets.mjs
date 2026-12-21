@@ -95,6 +95,8 @@ const OFFICIAL_LOGOS = {
   USDT: "/icons/tokens/USDT.svg",
   USDT0: "/icons/tokens/USDT.svg",
   KBTC: "/icons/tokens/kBTC.svg",
+  // SpaceX logo by ticker from stockscan.io, as Markets uses for other stocks.
+  WSPCXX: "https://storage.googleapis.com/files.stockscan.io/icons-stock/SPCX.webp",
   USDG: "https://424565.fs1.hubspotusercontent-na1.net/hubfs/424565/GDN_USDG_Token_32x32.png",
   BNB: "/icons/tokens/BNB.svg",
   AVAX: "/icons/tokens/AVAX.svg",

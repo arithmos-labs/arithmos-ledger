@@ -294,6 +294,8 @@ export const SYSTEM_B_CHAINS = [
       usdt("0x0200C29006150606B650577BBE7B6248F58470c1", "USDT0"),
       // kBTC: wrapped BTC issued by Kraken, backed 1:1 by BTC in Kraken custody.
       { address: "0x73E0C0d45E048D25Fc26Fa3159b0aA04BfA4Db98", symbol: "kBTC", decimals: 8, label: "official" },
+      // wSPCXx: Wrapped SpaceX xStock, the xStocks token backed 1:1 by SpaceX shares.
+      { address: "0x8e2eeD8b8B5E13Ea7BF38e50d7821d2C57309072", symbol: "wSPCXx", decimals: 18, label: "official" },
     ],
     launchpads: [],
   },
